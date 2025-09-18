@@ -1,0 +1,197 @@
+{
+  "name": "firstWorkflow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## First Automation\n"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -608,
+        32
+      ],
+      "typeVersion": 1,
+      "id": "0d924a82-c8ff-4130-a2b2-993f52a5a927",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "formTitle": "Aryan Web Agency",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Name",
+              "placeholder": "Enter your Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Domain",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Frontend "
+                  },
+                  {
+                    "option": "Backend"
+                  },
+                  {
+                    "option": "AI"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        62.5
+      ],
+      "id": "49dbfbce-cdc4-4b04-9520-c1f9755dd422",
+      "name": "On form submission",
+      "webhookId": "2e476bec-5ec4-44e9-9346-e00a51c1538d"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1ftxpQxJe-GaxXqcn1eZ-OP-fPCsEHybgqcP6WDUQBv0",
+          "mode": "list",
+          "cachedResultName": "Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ftxpQxJe-GaxXqcn1eZ-OP-fPCsEHybgqcP6WDUQBv0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ftxpQxJe-GaxXqcn1eZ-OP-fPCsEHybgqcP6WDUQBv0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.Name }}",
+            "Domain": "={{ $json.Domain }}",
+            "Time": "={{ $json.submittedAt }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Domain",
+              "displayName": "Domain",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Time",
+              "displayName": "Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        208,
+        64
+      ],
+      "id": "9ea6b4d6-037f-49c6-942b-7a2d13e5f16e",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "NKlptnumSP9zXBXN",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "aaryany.2505@gmail.com",
+        "subject": "New Leads ",
+        "emailType": "text",
+        "message": "=Hello Aaryan \n\nYou have New Leads on People who wants to hire you \nName :{{ $json.Name }}\nFor : {{ $json.Domain }}\nWorkflow by : {{ $workflow.name }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        64
+      ],
+      "id": "acab8c2d-5e9a-47c2-9271-957ba20ac131",
+      "name": "Send a message",
+      "webhookId": "a0391cb5-851c-4fe1-9328-4d8decfbc2cd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "LjnBKKaffA7bBOgZ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f538824a-3db8-4f46-8f04-c668db01e140",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "59fc42d44f8066836b56aab1cc052670aaf2f8ef7a749e8eec138a6676b862d5"
+  },
+  "id": "0ux4ikAhkLorMUTZ",
+  "tags": []
+}
